@@ -53,6 +53,14 @@ Everything tunable is a named setting near the top of `main.py`:
 The New Year scene is in
 [galactic-unicorn-new-year](https://github.com/oernster/galactic-unicorn-new-year).
 
+## Supporting the project
+
+This scene is free and stays free: no paid tier, no licence key and no feature held back
+behind a donation. If it brightened your shelf, a donation supports my work on this and
+[my other projects](https://ernster.dev).
+
+<a href="https://www.paypal.com/ncp/payment/M7XJUDDW6MMA8"><img src="docs/donate.png" alt="Donate through PayPal" width="120"></a>
+
 ## Licence
 
 GPL-3.0; see [LICENSE](LICENSE). Commercial licences are described at

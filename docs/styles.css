@@ -91,6 +91,8 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: 0.9rem; }
   text-decoration: none;
 }
 .button.primary { background: var(--accent); color: var(--on-accent); }
+.btn-donate { gap: 12px; }
+.btn-donate img { display: block; width: auto; height: 2.7em; }
 .version { color: var(--muted); font-size: 0.9rem; }
 
 section { padding: 56px 0; }
