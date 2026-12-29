@@ -110,6 +110,12 @@ p { max-width: 68ch; }
 }
 .card p { margin: 0; color: var(--muted); }
 
+.scene-link { display: flex; align-items: center; gap: 16px; color: var(--text); text-decoration: none; }
+.scene-link:hover { border-color: var(--accent); }
+.scene-link img { flex: none; border-radius: 10px; }
+.scene-link strong { display: block; color: var(--accent); }
+.scene-link span span { color: var(--muted); }
+
 .steps { display: grid; gap: 14px; max-width: 72ch; margin: 0; padding-left: 1.4em; }
 .steps li::marker { color: var(--accent); font-weight: 700; }
 
