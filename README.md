@@ -61,6 +61,9 @@ Everything tunable is a named setting near the top of `main.py`:
 - **New Year:** a countdown, a popping champagne cork and fireworks.
   [Repo](https://github.com/oernster/galactic-unicorn-new-year) |
   [site](https://ernster.dev/galactic-unicorn-new-year/)
+- **Valentine's Day:** Cupid, a beating heart and two lovebirds.
+  [Repo](https://github.com/oernster/galactic-unicorn-valentine) |
+  [site](https://ernster.dev/galactic-unicorn-valentine/)
 
 ## Supporting the project
 
