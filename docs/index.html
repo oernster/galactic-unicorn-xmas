@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merry Christmas for the Galactic Unicorn</title>
+  <meta name="description" content="Dancing Santa, twinkling trees, a flying sleigh and a scrolling MERRY CHRISTMAS! in MicroPython for the Pimoroni Galactic Unicorn.">
+  <link rel="canonical" href="https://ernster.dev/galactic-unicorn-xmas/">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="galactic-unicorn-xmas">
+  <meta property="og:title" content="Merry Christmas for the Galactic Unicorn">
+  <meta property="og:description" content="Dancing Santa, twinkling trees, a flying sleigh and a scrolling MERRY CHRISTMAS! in MicroPython for the Pimoroni Galactic Unicorn.">
+  <meta property="og:url" content="https://ernster.dev/galactic-unicorn-xmas/">
+  <meta property="og:image" content="https://ernster.dev/galactic-unicorn-xmas/preview.png">
+  <meta property="og:image:alt" content="Four moments from the scene: Santa dancing three ways as the sleigh passes, then the message">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script>window.goatcounter = {path: function (p) { return location.host + p }}</script>
+  <script data-goatcounter="https://oernster.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" width="36" height="36" alt="">Galactic Unicorn Christmas</a>
+    <nav class="links" aria-label="Page">
+      <a href="#scene">The scene</a>
+      <a href="#install">Install</a>
+      <a href="#change">Change it</a>
+      <a href="https://github.com/oernster/galactic-unicorn-xmas">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Santa, dancing, on 583 LEDs</h1>
+      <p class="lede">
+        Twinkling trees, a flying sleigh and MERRY CHRISTMAS! in lights: one
+        MicroPython file for the Pimoroni Galactic Unicorn.
+      </p>
+      <figure>
+        <div class="board">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="preview.png" width="1166" height="1034">
+            <img src="preview.gif" width="530" height="110"
+                 alt="The scene running: Santa dances between four Christmas trees, a sleigh flies over and MERRY CHRISTMAS! scrolls past">
+          </picture>
+        </div>
+        <figcaption>Drawn from the script's own frames. The glow is an approximation of real LEDs.</figcaption>
+      </figure>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/oernster/galactic-unicorn-xmas/releases/latest/download/main.py">Download main.py</a>
+        <a class="button" href="#install">How to install it</a>
+        <span class="version">Version <!--VERSION-->1.0.0<!--/VERSION-->, free under the GPL-3.0</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="scene">
+    <div class="wrap">
+      <h2>What Santa gets up to</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>The dance</h3>
+          <p>Santa sways side to side and jumps with his arms up, between four trees with gold stars and twinkling lights.</p>
+        </div>
+        <div class="card">
+          <h3>The sleigh</h3>
+          <p>A reindeer and Rudolph gallop across the sky, pulling a sleigh full of presents through the falling snow.</p>
+        </div>
+        <div class="card">
+          <h3>The message</h3>
+          <p>MERRY CHRISTMAS! scrolls past in flashing red and green letters. Then the dancing starts again.</p>
+        </div>
+      </div>
+      <p>It is a decoration and nothing more: no clock, no sound and no Wi-Fi.</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>Install it with Thonny</h2>
+      <ol class="steps">
+        <li>Put Pimoroni's Galactic Unicorn firmware on the board if it is not there already, from the <a href="https://github.com/pimoroni/unicorn/releases/latest">pimoroni/unicorn releases</a>. Match the file to your board: Pico W or Pico 2 W.</li>
+        <li>Install <a href="https://thonny.org/">Thonny</a> and plug the board in.</li>
+        <li>Click the interpreter name in Thonny's bottom right corner; choose <strong>MicroPython (Raspberry Pi Pico)</strong>.</li>
+        <li>Open <code>main.py</code> and press Run to see it.</li>
+        <li>To have it start on power-up: File, Save as, Raspberry Pi Pico; name it <code>main.py</code>. This replaces any <code>main.py</code> already on the board.</li>
+      </ol>
+      <p>
+        The LUX + and LUX - buttons on the back set the brightness. The
+        <a href="https://github.com/oernster/galactic-unicorn-xmas/blob/main/DEVELOPMENT.md">full setup guide</a>
+        covers the firmware step by step and what to do if the board is not found.
+      </p>
+    </div>
+  </section>
+
+  <section id="change">
+    <div class="wrap">
+      <h2>Make it yours</h2>
+      <p>Every setting has a name and sits near the top of <code>main.py</code>.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Setting</th><th scope="col">What it changes</th></tr></thead>
+          <tbody>
+            <tr><td><code>MESSAGE</code></td><td>The words. The letters of MERRY CHRISTMAS! and spaces are ready to use; any other letter needs its picture adding to <code>FONT</code>.</td></tr>
+            <tr><td><code>FRAME_MS</code></td><td>The pace of everything; higher is slower.</td></tr>
+            <tr><td><code>SNOWFLAKES</code></td><td>How much it snows.</td></tr>
+            <tr><td><code>LIGHT_CHANCE</code></td><td>How many of the tree lights are lit at once.</td></tr>
+            <tr><td><code>START_BRIGHTNESS</code></td><td>How bright it starts, from 0 to 1.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Santa, the trees and the sleigh are drawn as text, one character for each LED. Change a character and you change the picture.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>There is a <a href="https://ernster.dev/galactic-unicorn-new-year/">New Year scene</a> for the same board.</p>
+    <p>GPL-3.0. &copy; Oliver Ernster. <a href="https://ernster.dev/commercial-licensing.html">Commercial licences</a> &middot; <a href="https://ernster.dev">ernster.dev</a></p>
+    <p>Not affiliated with Pimoroni, who make the Galactic Unicorn.</p>
+  </div>
+</footer>
+
+</body>
+</html>

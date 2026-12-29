@@ -15,20 +15,32 @@ nose, P pink present, - reins, _ ground, o snow, @ red letter,
 % green letter, L tree light.
 """
 
-import os
-import runpy
 import sys
-import time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-MAIN = os.path.join(os.path.dirname(HERE), "main.py")
+import runner
 
-sys.path.insert(0, os.path.join(HERE, "stubs"))
-time.sleep_ms = lambda ms: None   # MicroPython only; the preview runs flat out
+DEFAULT_FRAMES = 500
+TREE_LIGHT = "L"            # any colour missing from SYMBOLS
+SYMBOLS = {
+    (0, 0, 0): " ", (200, 0, 0): "R", (255, 255, 255): "W", (255, 140, 90): "S",
+    (70, 35, 10): "K", (255, 170, 0): "Y", (0, 110, 0): "G", (90, 40, 0): "T",
+    (255, 220, 0): "*", (120, 60, 10): "N", (190, 130, 70): "A", (255, 0, 0): "r",
+    (255, 0, 140): "P", (140, 90, 0): "-", (50, 50, 70): "_", (170, 170, 200): "o",
+    (230, 0, 0): "@", (0, 190, 0): "%",
+}
 
-import galactic  # noqa: E402  (the stub, found through the path above)
 
-try:
-    runpy.run_path(MAIN, run_name="__main__")
-except galactic.Stop:
-    print("ran", galactic.STOP_AFTER, "frames without error")
+def main():
+    count = int(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_FRAMES
+    frames, _ = runner.run_main(count)
+    edge = "+" + "-" * len(frames[0][0]) + "+"
+    for number in [int(n) for n in sys.argv[2:]]:
+        print("frame", number)
+        print(edge)
+        for row in frames[number]:
+            print("|" + "".join(SYMBOLS.get(rgb, TREE_LIGHT) for rgb in row) + "|")
+        print(edge)
+    print("ran", len(frames), "frames without error")
+
+
+main()
